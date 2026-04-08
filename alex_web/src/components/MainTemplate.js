@@ -1,11 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import TVNoise from "../effects/TVNoise";
+import Scanlines from "../effects/Scanlines";
+import Grain from "../effects/Grain";
+import GlitchText from "../effects/GlitchText";
 import { loadHomeVideos } from "../services/videoService";
 import MainCard from "./MainCard";
 import NavBar from "./NavBar";
 import { useAuth } from "../contexts/AuthContext";
 import "../styles/VideoCardMain.css";
 import "../styles/Home.css";
+import "../styles/HomeEffects.css";
 import LogoutButtonComponent from "../components/LogoutButton";
 
 const MainTemplate = ({ apiType }) => {
@@ -52,7 +57,7 @@ const MainTemplate = ({ apiType }) => {
         const clickedOutside = cardsRef.current.every(
           (cardRef, index) =>
             index !== flippedIndex ||
-            (cardRef && !cardRef.contains(event.target))
+            (cardRef && !cardRef.contains(event.target)),
         );
 
         if (clickedOutside) {
@@ -85,7 +90,16 @@ const MainTemplate = ({ apiType }) => {
 
   return !isSmallScreen ? (
     <div className="film-grid">
-      <div className="empty-cell"></div>
+      <TVNoise
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: 0,
+        }}
+      />
+      <div className="empty-cell" id="empty-cell-1-noise"></div>
       <div className="photo-cell"></div>
       <div className="film-cell">
         <LogoutButtonComponent></LogoutButtonComponent>
@@ -223,7 +237,9 @@ const MainTemplate = ({ apiType }) => {
         </div>
         <div className="info">
           <div className="row developer" id="homeFooter">
-            <p>Design and Development by Natalia Ivakina ~ 2025</p>
+            <p>Design and Development by </p>
+            <a href="www.linkedin.com/in/ivnata">Natalia Ivakina</a>
+            <p>~ 2025</p>
           </div>
         </div>
       </div>

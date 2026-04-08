@@ -12,7 +12,9 @@
 .film-cell,
 .photo-cell,
 .info-cell {
-  background-color: rgba(2, 2, 2, 0.3);
+  /* background-color: rgba(2, 2, 2, 0.3); */
+  background-color: #000;
+  opacity: 1;
 }
 
 .film-cell {
@@ -122,6 +124,11 @@
   margin-top: 24px;
   padding: 12px 0;
   width: 100%;
+}
+
+#homeFooter a {
+  text-decoration: none;
+  color: inherit;
 }
 
 @media all and (max-width: 900px) {
