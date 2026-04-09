@@ -20,13 +20,14 @@
  *     <Scanlines style={{ position:'absolute', inset:0 }} />
  *   </div>
  */
+
 export default function Scanlines({
-  opacity       = 0.35,
-  lineHeight    = 4,
-  darkLineSize  = 2,
-  color         = "rgba(0,0,0,0.35)",
-  style         = {},
-  className     = "",
+  opacity = 0.5,
+  lineHeight = 4,
+  darkLineSize = 2,
+  color = "rgba(0,0,0,0.35)",
+  style = {},
+  className = "",
 }) {
   const transparent = `transparent`;
   const bg = `repeating-linear-gradient(

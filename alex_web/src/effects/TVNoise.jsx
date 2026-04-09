@@ -15,6 +15,7 @@ import { useEffect, useRef } from "react";
  * Example as fullscreen background:
  *   <TVNoise style={{ position:'fixed', inset:0, width:'100%', height:'100%', zIndex:0 }} />
  */
+
 export default function TVNoise({
   opacity = 0.18,
   fps = 30,

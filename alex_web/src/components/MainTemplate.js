@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import TVNoise from "../effects/TVNoise";
 import Scanlines from "../effects/Scanlines";
+import CRTPhosphor from "../effects/CRTPhosphor.jsx";
 import Grain from "../effects/Grain";
 import GlitchText from "../effects/GlitchText";
 import { loadHomeVideos } from "../services/videoService";
@@ -96,7 +97,38 @@ const MainTemplate = ({ apiType }) => {
           inset: 0,
           width: "100%",
           height: "100%",
-          zIndex: 0,
+          zIndex: -1,
+        }}
+      />
+      <Scanlines
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: -1,
+        }}
+      />
+      <Grain
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: -1,
+        }}
+      />
+      <CRTPhosphor
+        mode="pixels"
+        cellSize={4}
+        opacity={0.45}
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: -1,
+          mixBlendMode: "screen",
         }}
       />
       <div className="empty-cell" id="empty-cell-1-noise"></div>
