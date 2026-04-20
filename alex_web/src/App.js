@@ -17,9 +17,9 @@ const queryClient = new QueryClient();
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="background-img">
+      {/* <div className="background-img">
         <img src="/BG_2.jpg" alt="background" />
-      </div>
+      </div> */}
       <BrowserRouter>
         <div>
           {/* <NavBar /> */}

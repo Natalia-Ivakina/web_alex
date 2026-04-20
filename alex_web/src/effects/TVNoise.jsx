@@ -17,7 +17,7 @@ import { useEffect, useRef } from "react";
  */
 
 export default function TVNoise({
-  opacity = 0.18,
+  opacity = 0.09,
   fps = 30,
   style = {},
   className = "",

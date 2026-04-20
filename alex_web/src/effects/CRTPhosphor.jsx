@@ -102,11 +102,11 @@ function makePixelsSVG(cellSize, gap, radius, opacity) {
 
 //
 export default function CRTPhosphor({
-  mode = "dots",
-  cellSize = 4,
-  gap = 1,
+  mode = "pixels",
+  cellSize = 5,
+  gap = 0.5,
   radius = 0.7,
-  opacity = 0.5,
+  opacity = 1,
   style = {},
   className = "",
 }) {

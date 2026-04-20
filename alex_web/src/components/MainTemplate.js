@@ -5,6 +5,10 @@ import Scanlines from "../effects/Scanlines";
 import CRTPhosphor from "../effects/CRTPhosphor.jsx";
 import Grain from "../effects/Grain";
 import GlitchText from "../effects/GlitchText";
+import CRTPowerWrapper from "../effects/CRTPowerWrapper.jsx";
+import GlowText from "../effects/GlowText.jsx";
+import ScreenGlow from "../effects/ScreenGlow.jsx";
+import CRTBarrel from "../effects/CRTBarrel.jsx";
 import { loadHomeVideos } from "../services/videoService";
 import MainCard from "./MainCard";
 import NavBar from "./NavBar";
@@ -90,8 +94,8 @@ const MainTemplate = ({ apiType }) => {
   const afterCRUDVideo = () => refetchVideos();
 
   return !isSmallScreen ? (
-    <div className="film-grid">
-      <TVNoise
+    <div className="film-grid" >   
+      {/* <TVNoise
         style={{
           position: "fixed",
           inset: 0,
@@ -119,18 +123,19 @@ const MainTemplate = ({ apiType }) => {
         }}
       />
       <CRTPhosphor
-        mode="pixels"
-        cellSize={4}
-        opacity={0.45}
+        // mode="pixels"
+        // cellSize={1.4}
+        // opacity={0.45}
         style={{
           position: "fixed",
           inset: 0,
           width: "100%",
           height: "100%",
           zIndex: -1,
-          mixBlendMode: "screen",
+          mixBlendMode: "hue",
         }}
       />
+      <ScreenGlow/> */}
       <div className="empty-cell" id="empty-cell-1-noise"></div>
       <div className="photo-cell"></div>
       <div className="film-cell">

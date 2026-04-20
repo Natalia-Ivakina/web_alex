@@ -22,27 +22,30 @@
  */
 
 export default function Scanlines({
-  opacity = 0.5,
-  lineHeight = 4,
+  opacity      = 0.3,
+  lineHeight   = 5,
   darkLineSize = 2,
-  color = "rgba(0,0,0,0.35)",
-  style = {},
-  className = "",
+  softness     = 1,   // 0 = резкие края, 1 = максимально мягкие
+  color        = "rgba(0, 0, 0, 0.35)",
+  style        = {},
+  className    = "",
 }) {
-  const transparent = `transparent`;
+  const fade = (darkLineSize / 2) * softness;   // px размытия с каждой стороны
+
   const bg = `repeating-linear-gradient(
     to bottom,
-    ${transparent} 0px,
-    ${transparent} ${darkLineSize}px,
-    ${color} ${darkLineSize}px,
-    ${color} ${lineHeight}px
+    transparent                     0px,
+    transparent                     ${darkLineSize - fade}px,
+    ${color}                        ${darkLineSize + fade}px,
+    ${color}                        ${lineHeight - fade}px,
+    transparent                     ${lineHeight + fade}px
   )`;
 
   return (
     <div
       className={className}
       style={{
-        background: bg,
+        background:    bg,
         opacity,
         pointerEvents: "none",
         ...style,
