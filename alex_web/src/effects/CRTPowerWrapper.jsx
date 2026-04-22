@@ -63,10 +63,10 @@ const CSS = `
 
   /* фаза 1: вспышка белого по всему экрану */
   @keyframes crt-flash {
-    0%   { opacity: 1; filter: brightness(1); }
-    15%  { opacity: 1; filter: brightness(3); }   /* резкая вспышка */
-    30%  { opacity: 1; filter: brightness(1); }
-    100% { opacity: 1; filter: brightness(1); }
+    0%   { opacity: 1; filter: brightness(1);}
+    15%  { opacity: 1; filter: brightness(3);}   /* резкая вспышка */
+    30%  { opacity: 1; filter: brightness(1);}
+    100% { opacity: 1; filter: brightness(1);}
   }
 
   /* фаза 2: схлопывание по вертикали в горизонтальную полосу */
@@ -95,7 +95,7 @@ const CSS = `
     height: 3px;
     background: #fff;
     pointer-events: none;
-    z-index: 9999;
+    z-index: -1; //line layer
     opacity: 0;
     box-shadow: 0 0 8px 3px rgba(255,255,255,0.9);
   }
@@ -211,8 +211,8 @@ const CSS = `
 
   /* LED выключен — тёмный */
   .crt-power-led.off {
-    background: #1a1a1a;
-    box-shadow: none;
+    background: #FF0000;
+    box-shadow: 0 0 6px 2px rgba(255, 0, 0, 0.8);
   }
 
   /* лёгкое "дыхание" LED когда включено */
@@ -259,6 +259,7 @@ export default function CRTPowerWrapper({
   const [visible, setVisible] = useState(defaultOn);
   const [glowActive, setGlowActive] = useState(defaultOn);
   const phaseRef = useRef(null);
+
 
   const runPowerOff = () => {
     // гасим glow сразу — transition на box-shadow даёт плавное угасание

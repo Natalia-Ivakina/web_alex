@@ -12,34 +12,72 @@ import AmvPage from "./pages/AmvPage";
 import ShowreelsPage from "./pages/ShowreelsPage";
 import LoginPage from "./pages/LoginPage";
 
+import TVNoise from "./effects/TVNoise";
+import Scanlines from "./effects/Scanlines";
+import CRTPhosphor from "./effects/CRTPhosphor";
+import Grain from "./effects/Grain";
+import ScreenGlow from "./effects/ScreenGlow";
+import CRTBarrelFake from "./effects/CRTBarrel";
+import CRTPowerWrapper from "./effects/CRTPowerWrapper";
+
 const queryClient = new QueryClient();
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* <div className="background-img">
-        <img src="/BG_2.jpg" alt="background" />
-      </div> */}
-      <BrowserRouter>
-        <div>
-          {/* <NavBar /> */}
-          <div>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/showreels" element={<ShowreelsPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/amv" element={<AmvPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/kosh" element={<LoginPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <div style={{position: "relative", minHeight: "100vh"}}>
+            <CRTPowerWrapper>
+              {/* effects */}
+              <TVNoise style={{
+                position: "fixed",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                zIndex: -1}}/>
+              <Scanlines style={{
+                position: "fixed",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                zIndex: -1}}/>
+              <Grain style={{
+                position: "fixed",
+                inset: 0, width: "100%",
+                height: "100%",
+                zIndex: -1}}/>
+              <CRTPhosphor
+                  style={{
+                position: "fixed",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                zIndex: -1,
+                mixBlendMode: "hue"
+              }}/>
+              <ScreenGlow/>
+              <CRTBarrelFake/>
+            </CRTPowerWrapper>
+
+            {/* main */}
+            <div style={{position: "absolute", top: 0, left: 0, width: "100%", zIndex: 10}}>
+              <Routes>
+                <Route path="/" element={<HomePage/>}/>
+                <Route path="/about" element={<AboutPage/>}/>
+                <Route path="/showreels" element={<ShowreelsPage/>}/>
+                <Route path="/projects" element={<ProjectsPage/>}/>
+                <Route path="/amv" element={<AmvPage/>}/>
+                <Route path="/contact" element={<ContactPage/>}/>
+                <Route path="/kosh" element={<LoginPage/>}/>
+                <Route path="*" element={<NotFoundPage/>}/>
+              </Routes>
+
+              <Footer/>
+            </div>
           </div>
-          <Footer />
-        </div>
-      </BrowserRouter>
-    </QueryClientProvider>
-  );
+        </BrowserRouter>
+      </QueryClientProvider>
+);
 }
 
 export default App;

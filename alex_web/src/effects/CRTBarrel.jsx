@@ -1,60 +1,60 @@
 import { useEffect } from "react";
 
-const FILTER_ID = "__crt-barrel-filter__";
-const SVG_ID = "__crt-barrel-svg__";
-const MAP_SIZE = 512; // выше разрешение карты = плавнее искажение
-
-function buildDisplacementMap(strength) {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = MAP_SIZE;
-  const ctx = canvas.getContext("2d");
-  const img = ctx.createImageData(MAP_SIZE, MAP_SIZE);
-  const d = img.data;
-  const half = MAP_SIZE / 2;
-
-  for (let y = 0; y < MAP_SIZE; y++) {
-    for (let x = 0; x < MAP_SIZE; x++) {
-      // нормализованные координаты -1..1
-      const nx = (x - half) / half;
-      const ny = (y - half) / half;
-
-      // barrel/fisheye: смещение пропорционально r² от центра
-      const r2 = nx * nx + ny * ny;
-      const factor = strength * r2;
-
-      // КЛЮЧЕВОЕ: знак МИНУС — сэмплируем к центру
-      // feDisplacementMap: output(x,y) = source(x + scale*(R/255 - 0.5))
-      // R < 128 у правого края → отрицательный offset → сэмплируем левее (к центру)
-      // → контент центра растягивается на весь экран = fisheye/barrel ✓
-      //
-      // Если поменять на ПЛЮС — получится pincushion (края растянуты, центр сжат)
-      const rv = Math.round(128 - nx * factor * 127);
-      const gv = Math.round(128 - ny * factor * 127);
-
-      const i = (y * MAP_SIZE + x) * 4;
-      d[i] = Math.max(0, Math.min(255, rv));
-      d[i + 1] = Math.max(0, Math.min(255, gv));
-      d[i + 2] = 128;
-      d[i + 3] = 255;
-    }
-  }
-
-  ctx.putImageData(img, 0, 0);
-  return canvas.toDataURL();
-}
-
-/**
- * CRTBarrel — выпуклый кинескоп / fisheye эффект
- *
- * Props:
- *   strength  — интенсивность деформации
- *               0.05–0.10 — лёгкий изгиб кинескопа
- *               0.12–0.20 — заметный fisheye (default 0.13)
- *               0.25–0.40 — сильный широкоугольник
- *   vignette  — затемнение краёв, 0–1 (default 0.5)
- *   glare     — блик стекла, 0–1 (default 0.06)
- *   zIndex    — default 25
- */
+// const FILTER_ID = "__crt-barrel-filter__";
+// const SVG_ID = "__crt-barrel-svg__";
+// const MAP_SIZE = 512; // выше разрешение карты = плавнее искажение
+//
+// function buildDisplacementMap(strength) {
+//   const canvas = document.createElement("canvas");
+//   canvas.width = canvas.height = MAP_SIZE;
+//   const ctx = canvas.getContext("2d");
+//   const img = ctx.createImageData(MAP_SIZE, MAP_SIZE);
+//   const d = img.data;
+//   const half = MAP_SIZE / 2;
+//
+//   for (let y = 0; y < MAP_SIZE; y++) {
+//     for (let x = 0; x < MAP_SIZE; x++) {
+//       // нормализованные координаты -1..1
+//       const nx = (x - half) / half;
+//       const ny = (y - half) / half;
+//
+//       // barrel/fisheye: смещение пропорционально r² от центра
+//       const r2 = nx * nx + ny * ny;
+//       const factor = strength * r2;
+//
+//       // КЛЮЧЕВОЕ: знак МИНУС — сэмплируем к центру
+//       // feDisplacementMap: output(x,y) = source(x + scale*(R/255 - 0.5))
+//       // R < 128 у правого края → отрицательный offset → сэмплируем левее (к центру)
+//       // → контент центра растягивается на весь экран = fisheye/barrel ✓
+//       //
+//       // Если поменять на ПЛЮС — получится pincushion (края растянуты, центр сжат)
+//       const rv = Math.round(128 - nx * factor * 127);
+//       const gv = Math.round(128 - ny * factor * 127);
+//
+//       const i = (y * MAP_SIZE + x) * 4;
+//       d[i] = Math.max(0, Math.min(255, rv));
+//       d[i + 1] = Math.max(0, Math.min(255, gv));
+//       d[i + 2] = 128;
+//       d[i + 3] = 255;
+//     }
+//   }
+//
+//   ctx.putImageData(img, 0, 0);
+//   return canvas.toDataURL();
+// }
+//
+// /**
+//  * CRTBarrel — выпуклый кинескоп / fisheye эффект
+//  *
+//  * Props:
+//  *   strength  — интенсивность деформации
+//  *               0.05–0.10 — лёгкий изгиб кинескопа
+//  *               0.12–0.20 — заметный fisheye (default 0.13)
+//  *               0.25–0.40 — сильный широкоугольник
+//  *   vignette  — затемнение краёв, 0–1 (default 0.5)
+//  *   glare     — блик стекла, 0–1 (default 0.06)
+//  *   zIndex    — default 25
+//  */
 
 // export default function CRTBarrel({
 //   strength = 0.13,
@@ -160,7 +160,7 @@ export default function CRTBarrelFake({ strength = 0.09 }) {
         position: "fixed",
         inset: 0,
         pointerEvents: "none",
-        zIndex: -1,
+        zIndex: 10,
         transform: `perspective(1200px) scale(${1 + strength})`,
         transformOrigin: "center",
       }}
