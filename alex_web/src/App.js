@@ -26,7 +26,8 @@ function App() {
   return (
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <div style={{position: "relative", minHeight: "100vh"}}>
+          <CRTBarrelFake/>
+          <div >
             <CRTPowerWrapper>
               {/* effects */}
               <TVNoise style={{
@@ -34,30 +35,33 @@ function App() {
                 inset: 0,
                 width: "100%",
                 height: "100%",
-                zIndex: -1}}/>
+                zIndex: -1
+              }}/>
               <Scanlines style={{
                 position: "fixed",
                 inset: 0,
                 width: "100%",
                 height: "100%",
-                zIndex: -1}}/>
+                zIndex: -1
+              }}/>
               <Grain style={{
                 position: "fixed",
                 inset: 0, width: "100%",
                 height: "100%",
-                zIndex: -1}}/>
+                zIndex: -1
+              }}/>
               <CRTPhosphor
                   style={{
-                position: "fixed",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                zIndex: -1,
-                mixBlendMode: "hue"
-              }}/>
+                    position: "fixed",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    zIndex: -1,
+                    mixBlendMode: "hue"
+                  }}/>
               <ScreenGlow/>
-              <CRTBarrelFake/>
             </CRTPowerWrapper>
+
 
             {/* main */}
             <div style={{position: "absolute", top: 0, left: 0, width: "100%", zIndex: 10}}>
@@ -77,7 +81,7 @@ function App() {
           </div>
         </BrowserRouter>
       </QueryClientProvider>
-);
+  );
 }
 
 export default App;

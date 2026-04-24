@@ -307,7 +307,8 @@ export default function CRTPowerWrapper({
   const glowStyle = screenGlow
     ? {
         boxShadow: glowActive
-          ? `inset 0 0 60px ${glowColor}, inset 0 0 150px rgba(0,0,0,0.35), inset 0 0 4px rgba(100,200,255,0.15)`
+          // ? `inset 0 0 60px ${glowColor}, inset 0 0 150px rgba(0,0,0,0.35), inset 0 0 4px rgba(100,200,255,0.15)`
+          ? `inset 0 0 0px transparent`
           : `inset 0 0 0px transparent`,
         transition: "box-shadow 0.2s ease-out", // плавное угасание при выключении
       }
