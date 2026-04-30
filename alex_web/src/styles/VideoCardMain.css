@@ -124,10 +124,9 @@
   font-size: 0.6em;
   height: 2.2em;
   padding: 0 0.7em;
-  margin: 0;
+  margin: 0 0.5rem 0 0;
   border-radius: 7px;
   border: none;
-  margin-right: 0.5rem;
 }
 
 #newLink {
@@ -144,9 +143,21 @@
   transform-origin: center;
 }
 
+/*new*/
+/*______*/
+@media all  and (max-width: 1930px) {
+  .card3 {
+    width: 220px;
+    height: 190px;
+    margin: 8px auto;
+  }
+}
+/*______*/
+/*______*/
+
 @media all and (max-width: 1500px) {
   .card3 {
-    margin: 20 auto;
+    margin: 20px auto;
     width: 220px;
     height: 220px;
   }
@@ -154,7 +165,7 @@
 
 @media all and (max-width: 900px) {
   .card3 {
-    margin: 20 auto;
+    margin: 20px auto;
     width: 240px;
     height: 240px;
   }

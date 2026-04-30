@@ -1,14 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-// import TVNoise from "../effects/TVNoise";
-// import Scanlines from "../effects/Scanlines";
-// import CRTPhosphor from "../effects/CRTPhosphor.jsx";
-// import Grain from "../effects/Grain";
-// import GlitchText from "../effects/GlitchText";
-// import CRTPowerWrapper from "../effects/CRTPowerWrapper.jsx";
-// import GlowText from "../effects/GlowText.jsx";
-// import ScreenGlow from "../effects/ScreenGlow.jsx";
-// import CRTBarrel from "../effects/CRTBarrel.jsx";
 import { loadHomeVideos } from "../services/videoService";
 import MainCard from "./MainCard";
 import NavBar from "./NavBar";
@@ -94,48 +85,7 @@ const MainTemplate = ({ apiType }) => {
   const afterCRUDVideo = () => refetchVideos();
 
   return !isSmallScreen ? (
-    <div className="film-grid" >   
-      {/* <TVNoise
-        style={{
-          position: "fixed",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          zIndex: -1,
-        }}
-      />
-      <Scanlines
-        style={{
-          position: "fixed",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          zIndex: -1,
-        }}
-      />
-      <Grain
-        style={{
-          position: "fixed",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          zIndex: -1,
-        }}
-      />
-      <CRTPhosphor
-        // mode="pixels"
-        // cellSize={1.4}
-        // opacity={0.45}
-        style={{
-          position: "fixed",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          zIndex: -1,
-          mixBlendMode: "hue",
-        }}
-      />
-      <ScreenGlow/> */}
+    <div className="film-grid" >
       <div className="empty-cell" id="empty-cell-1-noise"></div>
       <div className="photo-cell"></div>
       <div className="film-cell">
@@ -172,14 +122,17 @@ const MainTemplate = ({ apiType }) => {
         </div>
         <div className="top-transparent">
           <div className="info">
-            <img src="./Video-editing.png" alt=""></img>
+            {/*<img src="./Video-editing.png" alt=""></img>*/}
+              <p>Edited by</p>
           </div>
-          <div className="info">
-            <img src="./Directed.png" alt=""></img>
-          </div>
-          <div className="info">
-            <img src="./Color_Grading.png" alt=""></img>
-          </div>
+            <div className="info">
+                {/*<img src="./Directed.png" alt=""></img>*/}
+                <p>Directed by</p>
+            </div>
+            <div className="info">
+                {/*<img src="./Color_Grading.png" alt=""></img>*/}
+                <p>Color Grading by</p>
+            </div>
         </div>
       </div>
       <div className="photo-cell"></div>
@@ -211,24 +164,28 @@ const MainTemplate = ({ apiType }) => {
       </div>
       <div className="photo-cell">
         <div className="photo">
-          <img src="./17_2.png" id="top17" alt=""></img>
+          {/*<img src="./17_2.png" id="top17" alt=""></img>*/}
+            <p id="top17">▶17</p>
         </div>
-        <div className="photo">
-          <img src="./20_2.png" id="top20" alt=""></img>
-        </div>
+          <div className="photo">
+              {/*<img src="./20_2.png" id="top20" alt=""></img>*/}
+              <p id="top20">▶20</p>
+          </div>
       </div>
       <div className="empty-cell"></div>
       <div className="empty-cell"></div>
-      <div className="photo-cell">
-        <img src="./Mark.png" id="photomark" alt=""></img>
-      </div>
+        <div className="photo-cell">
+            {/*<img src="./Mark.png" id="photomark" alt=""></img>*/}
+            <p id="photomark">16+01 2345 456-1234+02</p>
+        </div>
+        <div className="photo-cell"></div>
       <div className="photo-cell"></div>
-      <div className="photo-cell"></div>
-      <div className="photo-cell">
-        <img src="./Alex_Logo1.png" id="photoName" alt=""></img>
-      </div>
-      <div className="photo-cell"></div>
-      <div className="photo-cell"></div>
+        <div className="photo-cell">
+            {/*<img src="./Alex_Logo1.png" id="photoName" alt=""></img>*/}
+            <p id="photoName" data-text="Alex Akimov">ALEX AKIMOV</p>
+        </div>
+        <div className="photo-cell"></div>
+        <div className="photo-cell"></div>
       <div className="photo-cell"></div>
       <div className="empty-cell"></div>
       <div className="empty-cell"></div>
@@ -263,20 +220,23 @@ const MainTemplate = ({ apiType }) => {
       <div className="info-cell">
         <div className="bottom-transparent">
           <div className="info">
-            <img src="./Sound_design.png" alt=""></img>
+            {/*<img src="./Sound_design.png" alt=""></img>*/}
+              <p>Sound Editing by</p>
           </div>
-          <div className="info">
-            <img src="./VFX_1.png" alt=""></img>
-          </div>
-          <div className="info">
-            <img src="./Written_story.png" alt=""></img>
-          </div>
+            <div className="info">
+                {/*<img src="./VFX_1.png" alt=""></img>*/}
+                <p>Visual Effects by</p>
+            </div>
+            <div className="info">
+                {/*<img src="./Written_story.png" alt=""></img>*/}
+                <p>Written by</p>
+            </div>
         </div>
-        <div className="info">
+          <div className="info">
           <div className="row developer" id="homeFooter">
-            <p>Design and Development by </p>
+            <span>Design and Development by </span>
             <a href="www.linkedin.com/in/ivnata">Natalia Ivakina</a>
-            <p>~ 2025</p>
+            <span>~ 2025</span>
           </div>
         </div>
       </div>
@@ -308,12 +268,14 @@ const MainTemplate = ({ apiType }) => {
         />
       </div>
       <div className="photo-cell">
-        <div className="photo">
-          <img src="./17.png" id="bottom17" alt=""></img>
-        </div>
-        <div className="photo">
-          <img src="./20.png" id="bottom20" alt=""></img>
-        </div>
+          <div className="photo">
+              {/*<img src="./17.png" id="bottom17" alt=""></img>*/}
+              <p id="bottom17">17</p>
+          </div>
+          <div className="photo">
+              {/*<img src="./20.png" id="bottom20" alt=""></img>*/}
+              <p id="bottom20">20</p>
+          </div>
       </div>
       <div className="empty-cell"></div>
     </div>
