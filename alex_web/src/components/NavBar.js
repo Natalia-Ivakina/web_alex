@@ -25,7 +25,7 @@ const NavBar = () => {
     <>
       <nav
         style={{
-          backgroundColor: isHome ? "transparent" : "rgba(2, 2, 2, 0.3)",
+          backgroundColor: isHome ? "transparent" : "rgba(2, 2, 2, 0.5)",
         }}
       >
         {isSmallScreen ? (

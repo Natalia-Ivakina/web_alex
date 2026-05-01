@@ -51,6 +51,8 @@ nav {
   top: 0;
   background-color: #1f2224;
   margin: 0 auto;
+  filter: blur(0.4px);
+  /*30 apr 2026*/
 }
 
 nav ul {

@@ -143,17 +143,15 @@
   transform-origin: center;
 }
 
-/*new*/
-/*______*/
+/*29 apr 2026*/
 @media all  and (max-width: 1930px) {
   .card3 {
-    width: 220px;
-    height: 190px;
+    width: 210px;
+    height: 180px;
     margin: 8px auto;
   }
 }
-/*______*/
-/*______*/
+/*_________*/
 
 @media all and (max-width: 1500px) {
   .card3 {

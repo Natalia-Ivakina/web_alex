@@ -110,7 +110,7 @@ export default function GlitchText({
   glitchLeft  = "#0ff",
   glitchRight = "#f0f",
   glitchFreq  = 4,
-  fontSize    = "clamp(2.5rem, 8vw, 6rem)",
+  fontSize    = "clamp(1rem, 2vw, 2rem)",
   className   = "",
   style       = {},
 }) {

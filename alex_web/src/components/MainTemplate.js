@@ -8,6 +8,7 @@ import "../styles/VideoCardMain.css";
 import "../styles/Home.css";
 import "../styles/HomeEffects.css";
 import LogoutButtonComponent from "../components/LogoutButton";
+import GlitchText from "../effects/GlitchText";
 
 const MainTemplate = ({ apiType }) => {
   const { isAuthenticated } = useAuth();
@@ -182,7 +183,8 @@ const MainTemplate = ({ apiType }) => {
       <div className="photo-cell"></div>
         <div className="photo-cell">
             {/*<img src="./Alex_Logo1.png" id="photoName" alt=""></img>*/}
-            <p id="photoName" data-text="Alex Akimov">ALEX AKIMOV</p>
+            <p className="photoName" data-text="Alex Akimov">ALEX AKIMOV</p>
+            {/*<GlitchText text="ALEX Akimov" />*/}
         </div>
         <div className="photo-cell"></div>
         <div className="photo-cell"></div>
@@ -288,11 +290,12 @@ const MainTemplate = ({ apiType }) => {
         <LogoutButtonComponent></LogoutButtonComponent>
       </div>
       <div className="empty-cell"></div>
-      <div className="logo-cell">
-        <img src="./Alex_Logo1.png" id="smallName" alt="" />
-      </div>
-      <div className="empty-cell"></div>
-      <div className="empty-cell">
+        <div className="logo-cell">
+            {/*<img src="./Alex_Logo1.png" id="smallName" alt="" />*/}
+            <p id="smallPhotoName" className="photoName" data-text="Alex Akimov">ALEX AKIMOV</p>
+        </div>
+        <div className="empty-cell"></div>
+        <div className="empty-cell">
         <div className="light-cell"></div>
         <div className="light-cell"></div>
         <div className="light-cell"></div>
@@ -321,10 +324,11 @@ const MainTemplate = ({ apiType }) => {
         <div className="light-cell"></div>
       </div>
       <div className="empty-cell"></div>
-      <div className="logo-cell">
-        <img src="./Video-editing.png" alt=""></img>
-      </div>
-      <div className="empty-cell"></div>
+        <div className="logo-cell">
+            {/*<img src="./Video-editing.png" alt=""></img>*/}
+            <p>Edited by</p>
+        </div>
+        <div className="empty-cell"></div>
       <div className="empty-cell">
         <div className="light-cell"></div>
         <div className="light-cell"></div>
@@ -354,10 +358,11 @@ const MainTemplate = ({ apiType }) => {
         <div className="light-cell"></div>
       </div>
       <div className="empty-cell"></div>
-      <div className="logo-cell">
-        <img src="./Directed.png" alt=""></img>
-      </div>
-      <div className="empty-cell"></div>
+        <div className="logo-cell">
+            {/*<img src="./Directed.png" alt=""></img>*/}
+            <p>Directed by</p>
+        </div>
+        <div className="empty-cell"></div>
       <div className="empty-cell">
         <div className="light-cell"></div>
         <div className="light-cell"></div>
@@ -388,10 +393,11 @@ const MainTemplate = ({ apiType }) => {
         <div className="light-cell"></div>
       </div>
       <div className="empty-cell"></div>
-      <div className="logo-cell">
-        <img src="./Color_Grading.png" alt=""></img>
-      </div>
-      <div className="empty-cell"></div>
+        <div className="logo-cell">
+            {/*<img src="./Color_Grading.png" alt=""></img>*/}
+            <p>Color Grading by</p>
+        </div>
+        <div className="empty-cell"></div>
       <div className="empty-cell">
         <div className="light-cell"></div>
         <div className="light-cell"></div>
@@ -422,10 +428,11 @@ const MainTemplate = ({ apiType }) => {
         <div className="light-cell"></div>
       </div>
       <div className="empty-cell"></div>
-      <div className="logo-cell">
-        <img src="./Sound_design.png" alt=""></img>
-      </div>
-      <div className="empty-cell"></div>
+        <div className="logo-cell">
+            {/*<img src="./Sound_design.png" alt=""></img>*/}
+            <p>Sound Editing by</p>
+        </div>
+        <div className="empty-cell"></div>
       <div className="empty-cell">
         <div className="light-cell"></div>
         <div className="light-cell"></div>
@@ -456,10 +463,11 @@ const MainTemplate = ({ apiType }) => {
         <div className="light-cell"></div>
       </div>
       <div className="empty-cell"></div>
-      <div className="logo-cell">
-        <img src="./VFX_1.png" alt=""></img>
-      </div>
-      <div className="empty-cell"></div>
+        <div className="logo-cell">
+            {/*<img src="./VFX_1.png" alt=""></img>*/}
+            <p>Visual Effects by</p>
+        </div>
+        <div className="empty-cell"></div>
       <div className="empty-cell">
         <div className="light-cell"></div>
         <div className="light-cell"></div>
@@ -490,10 +498,11 @@ const MainTemplate = ({ apiType }) => {
         <div className="light-cell"></div>
       </div>
       <div className="empty-cell"></div>
-      <div className="logo-cell">
-        <img src="./Written_story.png" alt=""></img>
-      </div>
-      <div className="empty-cell"></div>
+        <div className="logo-cell">
+            {/*<img src="./Written_story.png" alt=""></img>*/}
+            <p>Written by</p>
+        </div>
+        <div className="empty-cell"></div>
       <div className="empty-cell">
         <div className="light-cell"></div>
         <div className="light-cell"></div>
