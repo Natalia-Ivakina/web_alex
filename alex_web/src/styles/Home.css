@@ -1,25 +1,54 @@
+
+.film-cell {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.film-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: scrollUp 60s linear infinite;
+}
+
+/* right column*/
+.film-strip--reverse {
+  animation: scrollUp 60s linear infinite;
+  /*animation-delay: -8s; !* сдвиг фазы *!*/
+}
+
+@keyframes scrollUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+
 .film-grid {
   display: grid;
   grid-template-columns: 0.4fr 0.2fr 1.5fr 0.2fr 4.5fr 0.2fr 1.5fr 0.2fr 0.4fr;
-  grid-template-rows: auto 0.2fr auto;
+  /*grid-template-rows: auto 0.2fr auto;*/
   border-radius: 12px;
   width: 100%;
   max-width: 1500px;
   height: 100vh;
   margin: 0 auto;
   position: relative;
+  /*border: 1px solid red;*/
 }
 
 .film-cell,
 .photo-cell,
 .info-cell {
   /* background-color: rgba(2, 2, 2, 0.3); */
-  background-color: #1f1f1f;
+  background-color: rgba(60, 47, 42, 0.8);
   /*background-color: #1a0f05;*/
   opacity: 1;
+  /*border: 1px solid red;*/
+  position: relative;
 }
 
 .film-cell {
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
@@ -27,6 +56,7 @@
 
 .empty-cell {
   position: relative;
+  /*border: 1px solid red;*/
 }
 
 .photo-cell {
