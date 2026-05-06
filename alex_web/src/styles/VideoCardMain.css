@@ -164,7 +164,7 @@
 @media all and (max-width: 900px) {
   .card3 {
     margin: 20px auto;
-    width: 240px;
-    height: 240px;
+    width: 200px;
+    height: 115px;
   }
 }

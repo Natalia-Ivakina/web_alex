@@ -39,9 +39,10 @@
 .film-cell,
 .photo-cell,
 .info-cell {
-  /* background-color: rgba(2, 2, 2, 0.3); */
-  background-color: rgba(60, 47, 42, 0.8);
+   /*background-color: rgba(2, 2, 2, 0.3);*/
+  /*background-color: rgba(60, 47, 42, 0.8);*/
   /*background-color: #1a0f05;*/
+  background-color: #1f1f1f;
   opacity: 1;
   /*border: 1px solid red;*/
   position: relative;
@@ -249,12 +250,31 @@
 }
 
 @media all and (max-width: 900px) {
+  .page-root {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
   .film-grid {
     grid-template-columns: 0.5fr 1fr 0.5fr;
-    grid-template-rows: auto;
     background-color: rgba(2, 2, 2, 0.3);
     max-width: 100%;
-    height: auto;
+    height: 100%;
+    border-radius: 0;
+    }
+
+
+  .film-grid-wrapper {
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .film-strip-cell {
+    overflow: hidden;
+    min-height: 0;
+    height: 100%;
   }
 
   .logo-cell {
@@ -286,5 +306,40 @@
   #smallName {
     margin-top: -0.5em;
     margin-bottom: 2rem;
+  }
+
+  .mobile-menu > div, .mobile-bottom > div {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* крайние — по 0.5 */
+  .mobile-menu > div:nth-child(1),
+  .mobile-menu > div:last-child,
+  .mobile-bottom > div:nth-child(1),
+  .mobile-bottom > div:last-child {
+    flex: 0.5;
+  }
+
+  /* средний — 1 */
+  .mobile-menu > div:nth-child(2),
+  .mobile-bottom > div:nth-child(2) {
+    flex: 1;
+  }
+
+  .dark-cell{
+    background-color: rgba(2, 2, 2, 0.3) !important;
+  }
+
+  .mobile-menu {
+    flex-direction: row !important;
+    height: 60px;
+  }
+
+  .mobile-bottom {
+    flex-direction: row !important;
+    height: 60px;
   }
 }
