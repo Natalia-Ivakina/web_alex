@@ -227,12 +227,12 @@ const MainTemplate = ({apiType}) => {
         </div>
     ) : (
         <div className="page-root">
-            <div className="empty-cell mobile-menu dark-cell">
-                <div>Home</div>
-                <div><span>AMV</span><span>Projects</span><span>Rills</span></div>
-                <div>Cont</div>
+            <div className="mobile-menu">
+                <div><span><i className="fa-solid fa-house"></i></span></div>
+                <div className="mobile-menu-middle-part"><div>AMV</div><div>Projects</div><div>Reels</div></div>
+                <div><span><i className="fa-solid fa-envelope"></i></span></div>
                 {/*<NavBar/>*/}
-                <LogoutButtonComponent></LogoutButtonComponent>
+                {/*<LogoutButtonComponent></LogoutButtonComponent>*/}
             </div>
             <div className="empty-cell film-grid-wrapper">
                 <div className="film-grid">
@@ -295,9 +295,10 @@ const MainTemplate = ({apiType}) => {
                     </div>
                 </div>
             </div>
-            <div className="logo-cell mobile-bottom dark-cell">
-                <div ></div>
-                <div><p id="smallPhotoName" className="photoName" data-text="Alex Akimov">ALEX AKIMOV</p></div>
+            <div className="mobile-bottom">
+                <div></div>
+                <div id="bottomPhotoName"><p id="smallPhotoName" className="photoName" data-text="Alex Akimov">ALEX
+                    AKIMOV</p></div>
                 <div></div>
             </div>
         </div>
