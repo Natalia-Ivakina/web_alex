@@ -90,11 +90,14 @@ const MainTemplate = ({apiType}) => {
     //render card
     const [isPaused, setIsPaused] = useState(false);
 
-    useEffect(() => {
-        const handleClick = () => setIsPaused(p => !p);
-        document.addEventListener('click', handleClick);
-        return () => document.removeEventListener('click', handleClick);
-    }, []);
+    const pause = () => setIsPaused(true);
+    const play = () => setIsPaused(false);
+
+    // useEffect(() => {
+    //     const handleClick = () => setIsPaused(p => !p);
+    //     document.addEventListener('click', handleClick);
+    //     return () => document.removeEventListener('click', handleClick);
+    // }, []);
 
     const renderCard = (index) => (
         <MainCard
@@ -142,7 +145,9 @@ const MainTemplate = ({apiType}) => {
             </div>
             <div className="film-cell">
                 <LogoutButtonComponent></LogoutButtonComponent>
-                <div className="film-strip" style={{animationPlayState: isPaused ? 'paused' : 'running'}}>
+                <div className="film-strip" style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+                     onMouseEnter={pause}
+                     onMouseLeave={play}>
                     {/* video */}
                     {renderCard(0)}
                     {renderCard(1)}
@@ -156,7 +161,7 @@ const MainTemplate = ({apiType}) => {
                 </div>
             </div>
             <div className="photo-cell"></div>
-            <div className="info-cell">
+            <div className="info-cell" >
                 <div className="info" id="homeNav">
                     <NavBar/>
                 </div>
@@ -197,7 +202,9 @@ const MainTemplate = ({apiType}) => {
             <div className="photo-cell"></div>
             <div className="film-cell">
                 <div className="film-strip film-strip--reverse"
-                     style={{animationPlayState: isPaused ? 'paused' : 'running'}}>
+                     style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+                     onMouseEnter={pause}
+                     onMouseLeave={play}>
                     {renderCard(4)}
                     {renderCard(5)}
                     {renderCard(6)}
