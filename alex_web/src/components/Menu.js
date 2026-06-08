@@ -29,7 +29,7 @@ const Menu = () => {
               </Link>
             </li>
             <li><Link to="/projects">Projects</Link></li>
-            <li><Link to="/showreels">reels</Link></li>
+            <li><Link to="/showreels">Reels</Link></li>
             <li><Link to="/amv">AMV</Link></li>
             <li><Link to="/about">About</Link></li>
             <li>

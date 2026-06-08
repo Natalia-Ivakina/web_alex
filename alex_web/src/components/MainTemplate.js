@@ -26,6 +26,15 @@ const MainTemplate = ({apiType}) => {
         return () => window.removeEventListener("resize", handleResize);
     }, []);
 
+    useEffect(() => {
+        document.documentElement.classList.add("home-page");
+        document.body.classList.add("home-page");
+        return () => {
+            document.documentElement.classList.remove("home-page");
+            document.body.classList.remove("home-page");
+        };
+    }, []);
+
     // fetch & cache videos
     const {
         data: videos = [],

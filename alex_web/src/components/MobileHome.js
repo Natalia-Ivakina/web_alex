@@ -27,8 +27,8 @@ const MobileHome = ({ renderCard, isPaused, pause, play, flippedIndex, lightCell
             <Link to="/"><span><i className="fa-solid fa-house"></i></span></Link>
             <div className="mobile-menu-middle-part">
                 <NavLink to="/projects">Projects</NavLink>
-                <NavLink to="/amv">AMV</NavLink>
                 <NavLink to="/showreels">Reels</NavLink>
+                <NavLink to="/amv">AMV</NavLink>
                 <NavLink to="/about">About</NavLink>
             </div>
             <Link to="/contact"><span><i className="fa-solid fa-envelope"></i></span></Link>
@@ -73,7 +73,7 @@ const MobileHome = ({ renderCard, isPaused, pause, play, flippedIndex, lightCell
         <div className="mobile-bottom">
             <div/>
             <div id="bottomPhotoName">
-                <p id="smallPhotoName" className="photoName" data-text="Alex Akimov">ALEX AKIMOV</p>
+                <p id="smallPhotoName" className="photoName" data-text="ALEX AKIMOV">ALEX AKIMOV</p>
             </div>
             <div/>
         </div>

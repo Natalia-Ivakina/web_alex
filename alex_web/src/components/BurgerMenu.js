@@ -35,14 +35,10 @@ const BurgerMenuComponent = () => {
       {/*  </Link>*/}
       {/*</div>*/}
       <Link to="/"><span><i className="fa-solid fa-house"></i></span></Link>
-
-      <div className="mobile-menu-middle-part">
-        <NavLink to="/projects">Projects</NavLink>
-        <NavLink to="/amv">AMV</NavLink>
-        <NavLink to="/showreels">Reels</NavLink>
-        <NavLink to="/about">About</NavLink>
-      </div>
-
+      <Link to="/projects">Projects</Link>
+      <Link to="/showreels">Reels</Link>
+      <Link to="/amv">AMV</Link>
+      <Link to="/about">About</Link>
       <Link to="/contact"><span><i className="fa-solid fa-envelope"></i></span></Link>
     </div>
   );
