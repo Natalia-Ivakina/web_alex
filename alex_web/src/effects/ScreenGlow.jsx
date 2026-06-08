@@ -1,40 +1,40 @@
 /**
- * ScreenGlow — равномерное свечение всего экрана поверх CRT эффектов
+ * ScreenGlow — uniform glow across the entire screen on top of CRT effects
  *
- * Имитирует свечение люминофора старого кинескопа:
- *   - равномерный полупрозрачный цветной слой поверх всех эффектов
- *   - каждый пиксель шума, сканлайна и зерна "светится" одинаково
- *   - опциональная медленная пульсация (нестабильность напряжения)
+ * Simulates phosphor glow of a vintage CRT monitor:
+ *   - uniform semi-transparent color layer on top of all effects
+ *   - every pixel of noise, scanlines and grain "glows" equally
+ *   - optional slow pulse (voltage instability)
  *
- * НЕ ЛОМАЕТ ЛАЙАУТ — position:fixed, pointer-events:none
+ * DOES NOT BREAK LAYOUT — position:fixed, pointer-events:none
  *
  * Props:
- *   color         — цвет свечения, default "100,200,255" (RGB через запятую)
- *                   голубой CRT:         "100,200,255"
- *                   зелёный phosphor:    "80,255,120"
- *                   тёплый янтарный:     "255,180,60"
- *                   белый:               "255,255,255"
- *   intensity     — базовая интенсивность 0–1, default 0.08
- *                   0.03–0.06  — едва заметно
- *                   0.07–0.12  — стандартное свечение
- *                   0.15–0.25  — яркий экран
- *   pulse         — включить пульсацию, default true
- *   pulseSpeed    — период пульсации в секундах, default 3
- *   pulseDepth    — глубина пульсации 0–1, default 0.3
- *                   0.1 — почти незаметно
- *                   0.3 — мягкая (default)
- *                   0.6 — сильная
+ *   color         — glow color, default "100,200,255" (RGB comma-separated)
+ *                   blue CRT:            "100,200,255"
+ *                   green phosphor:      "80,255,120"
+ *                   warm amber:          "255,180,60"
+ *                   white:               "255,255,255"
+ *   intensity     — base intensity 0–1, default 0.08
+ *                   0.03–0.06  — barely visible
+ *                   0.07–0.12  — standard glow
+ *                   0.15–0.25  — bright screen
+ *   pulse         — enable pulsing, default true
+ *   pulseSpeed    — pulse period in seconds, default 3
+ *   pulseDepth    — pulse depth 0–1, default 0.3
+ *                   0.1 — almost unnoticeable
+ *                   0.3 — soft (default)
+ *                   0.6 — strong
  *   zIndex        — default 20
  *
- * Пример стека:
+ * Example stack:
  *   zIndex 1  — TVNoise
  *   zIndex 2  — CRTPhosphor  (mixBlendMode screen)
  *   zIndex 3  — Scanlines
  *   zIndex 4  — Grain
- *   zIndex 20 — ScreenGlow   ← равномерно подсвечивает всё снизу
- *   zIndex 30 — контент
+ *   zIndex 20 — ScreenGlow   ← uniformly lights up everything below
+ *   zIndex 30 — content
  *
- * Использование:
+ * Usage:
  *   <ScreenGlow color="100,200,255" intensity={0.08} pulse={true} />
  */
 
@@ -42,11 +42,9 @@ import { useEffect, useRef, useState } from "react";
 
 export default function ScreenGlow({
   color      = "100,200,255",
-  blurRadius = 0.6,       // px — радиус гало вокруг каждой ячейки
-                        // 1 = едва заметно, 2-3 = реалистично, 5+ = сильный bloom
-  brightness = 1.2,     // множитель яркости подложки (>1 усиливает свет ячеек)
-                        // 1.0 = без усиления, 1.15 = мягко, 1.3 = заметно
-  tint       = 0.09,    // лёгкий цветовой оттенок поверх (0 = только blur/bright)
+  blurRadius = 0.6,       // px
+  brightness = 1.2,
+  tint       = 0.09,
   pulse      = true,
   pulseSpeed = 2,
   pulseDepth = 0.25,
@@ -73,7 +71,7 @@ export default function ScreenGlow({
     return () => cancelAnimationFrame(rafRef.current);
   }, [pulse, pulseSpeed, pulseDepth]);
 
-  // blur и brightness пульсируют вместе с bright
+  // blur
   const currentBlur   = blurRadius * bright;
   const currentBright = 1 + (brightness - 1) * bright;
 
@@ -85,12 +83,10 @@ export default function ScreenGlow({
         inset:         0,
         pointerEvents: "none",
         zIndex,
-        // ключевое: размываем пиксели подложки, а не рисуем поверх
-        // blur → каждая яркая ячейка разливает свет на соседей
-        // brightness → усиливает уже яркие части (ячейки ярче фона)
+
         backdropFilter: `blur(${currentBlur}px) brightness(${currentBright})`,
         WebkitBackdropFilter: `blur(${currentBlur}px) brightness(${currentBright})`,
-        // лёгкий цветовой тинт сверху (опционально, можно tint=0)
+
         background: `rgba(${color}, ${tint * bright})`,
       }}
     />

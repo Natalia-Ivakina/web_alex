@@ -8,12 +8,9 @@ import "../styles/VideoCardMain.css";
 import "../styles/Home.css";
 import "../styles/HomeEffects.css";
 import LogoutButtonComponent from "../components/LogoutButton";
-import GlitchText from "../effects/GlitchText";
 
 const MainTemplate = ({ apiType }) => {
   const { isAuthenticated } = useAuth();
-
-  const queryClient = useQueryClient();
   const [flippedIndex, setFlippedIndex] = useState(null);
   const cardsRef = useRef([]);
   const [message, setMessage] = useState("");

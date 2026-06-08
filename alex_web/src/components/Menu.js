@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Menu.css";
 
@@ -22,30 +22,22 @@ const Menu = () => {
   return (
     <ul>
       {!isCompact && (
-        <>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/projects">Projects</Link>
-          </li>
-          {!isMiddle && (
-            <>
-              <li>
-                <Link to="/showreels">Show reels</Link>
-              </li>
-              <li>
-                <Link to="/amv">amvProjects</Link>
-              </li>
-            </>
-          )}
-          <li>
-            <Link to="/about">About</Link>
-          </li>
-          <li>
-            <Link to="/contact">Hire me</Link>
-          </li>
-        </>
+          <>
+            <li>
+              <Link to="/">
+                {isMiddle ? <span><i className="fa-solid fa-house" /></span> : "Home"}
+              </Link>
+            </li>
+            <li><Link to="/projects">Projects</Link></li>
+            <li><Link to="/showreels">reels</Link></li>
+            <li><Link to="/amv">AMV</Link></li>
+            <li><Link to="/about">About</Link></li>
+            <li>
+              <Link to="/contact">
+                {isMiddle ? <span><i className="fa-solid fa-envelope" /></span> : "Hire me"}
+              </Link>
+            </li>
+          </>
       )}
     </ul>
   );

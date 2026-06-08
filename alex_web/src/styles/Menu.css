@@ -1,21 +1,23 @@
 /*-burger menu--*/
 .burger-menu {
-  position: absolute;
-  right: 0.5em;
-  display: inline-block;
+  /*position: absolute;*/
+  /*right: 0.5em;*/
+  /*display: inline-block;*/
+  display: flex;
+  flex-direction: row;
 }
 
-.burger-button {
-  background-color: rgba(2, 2, 2, 0.3);
-  color: #84a4c9;
-  padding: 5px;
-  font-size: 20px;
-  border: none;
-  cursor: pointer;
-  border-radius: 5px;
-  margin: 5px;
-  width: 4em;
-}
+/*.burger-button {*/
+/*  background-color: rgba(2, 2, 2, 0.3);*/
+/*  color: #84a4c9;*/
+/*  padding: 5px;*/
+/*  font-size: 20px;*/
+/*  border: none;*/
+/*  cursor: pointer;*/
+/*  border-radius: 5px;*/
+/*  margin: 5px;*/
+/*  width: 4em;*/
+/*}*/
 
 .menu-content {
   display: none;
@@ -79,10 +81,11 @@ nav a {
 }
 
 nav a:hover {
-  background-color: #2d3640;
-  color: #bfbfbf;
+  background-color: rgba(216, 204, 185, 0.1);
+  color: rgba(244, 236, 232, 0.8);
   border-radius: 0.5em;
 }
+
 
 .nav-right {
   position: absolute;
@@ -113,5 +116,10 @@ nav a:hover {
   nav li {
     padding-top: 12px;
     padding-bottom: 12px;
+  }
+
+  .menu-row {
+    margin-top: 0;
+    padding: 0.5em 0;
   }
 }

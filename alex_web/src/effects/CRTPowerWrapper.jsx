@@ -1,48 +1,48 @@
 import { useState, useRef, useEffect } from "react";
 
 /**
- * CRTPowerWrapper — обёртка для всего CRT стека с кнопкой питания и анимацией выключения
+ * CRTPowerWrapper — wrapper for the entire CRT stack with a power button and shutdown animation
  *
- * Что делает:
- *   - оборачивает твой контент и все CRT эффекты
- *   - добавляет кнопку питания в углу (чистый CSS, без картинок)
- *   - при выключении воспроизводит анимацию старого кинескопа:
- *       1. вспышка по экрану
- *       2. схлопывание по вертикали в горизонтальную полосу
- *       3. полоса тускнеет и сжимается в точку
- *       4. точка гаснет с послесвечением фосфора
- *   - при включении обратный эффект: точка → полоса → разворачивается
+ * What it does:
+ *   - wraps your content and all CRT effects
+ *   - adds a power button in the corner (pure CSS, no images)
+ *   - on power off plays a vintage CRT monitor animation:
+ *       1. flash across the screen
+ *       2. vertical collapse into a horizontal line
+ *       3. line fades and shrinks into a dot
+ *       4. dot fades out with phosphor afterglow
+ *   - on power on: reverse effect — dot → line → expands
  *
  * Props:
- *   children      — контент сайта + все CRT компоненты (TVNoise, Scanlines и т.д.)
- *   defaultOn     — включён ли экран по умолчанию, default true
- *   screenGlow    — добавить свечение экрана (как у включённого кинескопа), default true
- *   glowColor     — цвет свечения экрана, default "rgba(100,200,255,0.06)"
+ *   children      — site content + all CRT components (TVNoise, Scanlines, etc.)
+ *   defaultOn     — whether the screen is on by default, default true
+ *   screenGlow    — add screen glow (like a powered CRT), default true
+ *   glowColor     — screen glow color, default "rgba(100,200,255,0.06)"
  *   buttonPosition— "bottom-right" | "bottom-left" | "top-right" | "top-left", default "bottom-right"
- *   onToggle      — callback(isOn: boolean) при переключении
+ *   onToggle      — callback(isOn: boolean) on toggle
  *
- * Пример:
+ * Example:
  *   <CRTPowerWrapper screenGlow={true} glowColor="rgba(100,200,255,0.06)">
  *     <TVNoise style={{ position:'fixed', inset:0, width:'100%', height:'100%' }} />
  *     <Scanlines style={{ position:'fixed', inset:0, width:'100%', height:'100%' }} />
  *     <CRTPhosphor style={{ position:'fixed', inset:0, width:'100%', height:'100%' }} />
  *     <Grain style={{ position:'fixed', inset:0, width:'100%', height:'100%' }} />
  *     <div style={{ position:'relative', zIndex:10 }}>
- *       твой контент
+ *       your content
  *     </div>
  *   </CRTPowerWrapper>
  */
 
 // ─── CSS ──────────────────────────────────────────────────────────────────────
 const CSS = `
-  /* обёртка экрана — position:relative нужен для абсолютной кнопки */
+  /* screen wrapper — position:relative needed for absolute button */
   .crt-power-root {
     position: relative;
     width: 100%;
     min-height: 100vh;
   }
 
-  /* внутренний слой — именно он анимируется при выключении */
+  /* inner layer — this one is animated on power off */
   .crt-power-screen {
     width: 100%;
     min-height: 100vh;
@@ -51,41 +51,41 @@ const CSS = `
     overflow: hidden;
   }
 
-  /* свечение экрана — box-shadow inset имитирует свет от кинескопа */
+  /* screen glow — inset box-shadow simulates CRT phosphor light */
   .crt-power-screen.glow-on {
     box-shadow:
-      inset 0 0 60px  rgba(100,200,255,0.06),   /* ближний голубой оттенок */
-      inset 0 0 150px rgba(0,0,0,0.35),           /* затемнение краёв как у выпуклого экрана */
-      inset 0 0 4px   rgba(100,200,255,0.15);     /* тонкая светящаяся рамка */
+      inset 0 0 60px  rgba(100,200,255,0.06),   
+      inset 0 0 150px rgba(0,0,0,0.35),           
+      inset 0 0 4px   rgba(100,200,255,0.15);     
   }
 
-  /* ── АНИМАЦИЯ ВЫКЛЮЧЕНИЯ ── */
+  * ── POWER OFF ANIMATION ── */
 
-  /* фаза 1: вспышка белого по всему экрану */
+  /* phase 1: white flash across the screen */
   @keyframes crt-flash {
     0%   { opacity: 1; filter: brightness(1);}
-    15%  { opacity: 1; filter: brightness(3);}   /* резкая вспышка */
+    15%  { opacity: 1; filter: brightness(3);}   
     30%  { opacity: 1; filter: brightness(1);}
     100% { opacity: 1; filter: brightness(1);}
   }
 
-  /* фаза 2: схлопывание по вертикали в горизонтальную полосу */
+  /* phase 2: vertical collapse into a horizontal line */
   /* scaleY(1) → scaleY(1.08) → scaleY(0.004) */
   @keyframes crt-collapse-v {
     0%   { transform: scaleY(1); }
-    15%  { transform: scaleY(1.08); }  /* небольшое "раздутие" перед схлопыванием */
-    60%  { transform: scaleY(0.004); } /* горизонтальная полоса */
+    15%  { transform: scaleY(1.08); }  
+    60%  { transform: scaleY(0.004); } 
     100% { transform: scaleY(0.004); }
   }
 
-  /* фаза 3: полоса сжимается в точку по горизонтали */
+  /* phase 3: line collapses into a dot horizontally */
   @keyframes crt-collapse-h {
     0%   { transform: scaleY(0.004) scaleX(1); }
-    60%  { transform: scaleY(0.004) scaleX(0.08); } /* маленькая точка */
-    100% { transform: scaleY(0.004) scaleX(0); }    /* исчезла */
+    60%  { transform: scaleY(0.004) scaleX(0.08); } 
+    100% { transform: scaleY(0.004) scaleX(0); }    
   }
 
-  /* послесвечение — белая полоса которая остаётся после схлопывания */
+   /* phosphor afterglow — white line that lingers after collapse */
   .crt-afterglow {
     position: absolute;
     left: 0;
@@ -102,13 +102,13 @@ const CSS = `
 
   @keyframes crt-afterglow-anim {
     0%   { opacity: 0.9; transform: translateY(-50%) scaleX(1); }
-    40%  { opacity: 0.8; transform: translateY(-50%) scaleX(1); }   /* держится */
-    70%  { opacity: 0.4; transform: translateY(-50%) scaleX(0.15); } /* сужается */
-    90%  { opacity: 0.2; transform: translateY(-50%) scaleX(0.02); } /* точка */
+    40%  { opacity: 0.8; transform: translateY(-50%) scaleX(1); }   
+    70%  { opacity: 0.4; transform: translateY(-50%) scaleX(0.15); } 
+    90%  { opacity: 0.2; transform: translateY(-50%) scaleX(0.02); } 
     100% { opacity: 0;   transform: translateY(-50%) scaleX(0); }
   }
 
-  /* ── АНИМАЦИЯ ВКЛЮЧЕНИЯ ── */
+  /* ── POWER ON ANIMATION ── */
   @keyframes crt-poweron {
     0%   { transform: scaleY(0.004) scaleX(0); opacity: 0.5; filter: brightness(3); }
     20%  { transform: scaleY(0.004) scaleX(1); opacity: 1;   filter: brightness(2); }
@@ -118,22 +118,22 @@ const CSS = `
     100% { transform: scaleY(1)     scaleX(1); filter: brightness(1); }
   }
 
-  /* ── КНОПКА ПИТАНИЯ ── */
+  /* ── POWER BUTTON ── */
   .crt-power-btn-wrap {
-    position: fixed;     /* фиксирована в углу экрана всегда */
+    position: fixed;  
     z-index: 99999;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
 
-  /* позиции */
+  /* positions */
   .crt-power-btn-wrap.bottom-right { bottom: 24px; right: 24px; }
   .crt-power-btn-wrap.bottom-left  { bottom: 24px; left: 24px; }
   .crt-power-btn-wrap.top-right    { top: 24px; right: 24px; }
   .crt-power-btn-wrap.top-left     { top: 24px; left: 24px; }
 
-  /* корпус кнопки — вдавленный круглый пластик */
+  /* button body — recessed round plastic */
   .crt-power-btn {
     width: 42px;
     height: 42px;
@@ -141,9 +141,9 @@ const CSS = `
     background: radial-gradient(circle at 35% 35%, #3a3a3a, #111);
     border: 2px solid #222;
     box-shadow:
-      0 3px 6px rgba(0,0,0,0.8),       /* тень снизу — объём */
-      inset 0 1px 2px rgba(255,255,255,0.08), /* блик сверху */
-      inset 0 -1px 2px rgba(0,0,0,0.5);      /* тень снизу внутри */
+      0 3px 6px rgba(0,0,0,0.8),       
+      inset 0 1px 2px rgba(255,255,255,0.08), 
+      inset 0 -1px 2px rgba(0,0,0,0.5);      
     display: flex;
     align-items: center;
     justify-content: center;
@@ -151,7 +151,7 @@ const CSS = `
     position: relative;
   }
 
-  /* вдавливание при нажатии */
+  /* press effect */
   .crt-power-btn-wrap:active .crt-power-btn {
     transform: scale(0.93);
     box-shadow:
@@ -166,7 +166,7 @@ const CSS = `
     position: relative;
   }
 
-  /* дуга символа питания */
+  /* arc of the power symbol */
   .crt-power-icon::before {
     content: '';
     position: absolute;
@@ -176,11 +176,10 @@ const CSS = `
     height: 12px;
     border-radius: 50%;
     border: 2px solid currentColor;
-    // /* срезаем нижнюю часть чтобы получить дугу */
     // clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
   }
 
-  /* вертикальная линия символа питания */
+   /* vertical line of the power symbol */
   .crt-power-icon::after {
     content: '';
     position: absolute;
@@ -193,7 +192,7 @@ const CSS = `
     border-radius: 1px;
   }
 
-  /* LED индикатор — маленькая точка под кнопкой */
+   /* LED indicator — small dot below the button */
   .crt-power-led {
     width: 6px;
     height: 6px;
@@ -202,28 +201,33 @@ const CSS = `
     transition: background 0.3s, box-shadow 0.3s;
   }
 
-  /* LED включён — зелёный/янтарный */
+  /* LED on — green/amber */
   .crt-power-led.on {
     background: #88ffaa;
     box-shadow: 0 0 6px 2px rgba(100,255,150,0.8);
     animation: led-breathe 2.5s ease-in-out infinite;
   }
 
-  /* LED выключен — тёмный */
+  /* LED off — dark */
   .crt-power-led.off {
     background: #FF0000;
     box-shadow: 0 0 6px 2px rgba(255, 0, 0, 0.8);
   }
 
-  /* лёгкое "дыхание" LED когда включено */
+  /* subtle LED breathing when on */
   @keyframes led-breathe {
     0%, 100% { opacity: 1; }
     50%       { opacity: 0.6; }
   }
+  
+  @media all and (max-width: 1200px) {
+    .crt-power-btn-wrap {
+    display: none !important;
+  }
 `;
 
-// ─── фазы анимации выключения ─────────────────────────────────────────────────
-// каждая фаза — { duration мс, стили для screen, showAfterglow }
+// ─── power-off animation phases ───────────────────────────────────────────────
+// each phase — { duration ms, styles for screen, showAfterglow }
 const PHASES_OFF = [
   { duration: 80, style: { animation: "crt-flash 80ms linear forwards" } },
   {
@@ -244,7 +248,7 @@ const PHASE_ON = {
   style: { animation: "crt-poweron 500ms cubic-bezier(0.2,0,0.3,1) forwards" },
 };
 
-// ─── компонент ────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────
 export default function CRTPowerWrapper({
   children,
   defaultOn = true,
@@ -262,7 +266,6 @@ export default function CRTPowerWrapper({
 
 
   const runPowerOff = () => {
-    // гасим glow сразу — transition на box-shadow даёт плавное угасание
     setGlowActive(false);
 
     let delay = 0;
@@ -282,7 +285,7 @@ export default function CRTPowerWrapper({
 
   const runPowerOn = () => {
     setVisible(true);
-    // glow появляется после того как экран развернулся
+    // glow
     setTimeout(() => setGlowActive(true), PHASE_ON.duration * 0.7);
     setTimeout(() => {
       setAnimStyle(PHASE_ON.style);
@@ -298,19 +301,18 @@ export default function CRTPowerWrapper({
     else runPowerOff();
   };
 
-  // очистка таймеров при размонтировании
+
   useEffect(() => {
     return () => clearTimeout(phaseRef.current);
   }, []);
 
-  // glow управляется glowActive — плавно появляется/гасится через transition
+  // glow
   const glowStyle = screenGlow
     ? {
         boxShadow: glowActive
-          // ? `inset 0 0 60px ${glowColor}, inset 0 0 150px rgba(0,0,0,0.35), inset 0 0 4px rgba(100,200,255,0.15)`
           ? `inset 0 0 0px transparent`
           : `inset 0 0 0px transparent`,
-        transition: "box-shadow 0.2s ease-out", // плавное угасание при выключении
+        transition: "box-shadow 0.2s ease-out",
       }
     : {};
 
@@ -319,7 +321,6 @@ export default function CRTPowerWrapper({
       <style>{CSS}</style>
 
       <div className="crt-power-root">
-        {/* экран — анимируется при включении/выключении */}
         <div
           className="crt-power-screen"
           style={{
@@ -331,7 +332,6 @@ export default function CRTPowerWrapper({
           {children}
         </div>
 
-        {/* послесвечение — белая полоса которая остаётся после схлопывания */}
         {showAfterglow && (
           <div
             className="crt-afterglow"
@@ -340,22 +340,19 @@ export default function CRTPowerWrapper({
           />
         )}
 
-        {/* кнопка питания */}
         <div
           className={`crt-power-btn-wrap ${buttonPosition}`}
           onClick={handleToggle}
-          title={isOn ? "Выключить" : "Включить"}
+          title={isOn ? "Off" : "On"}
           role="button"
           aria-pressed={isOn}
         >
           <div className="crt-power-btn">
-            {/* символ питания — чистый CSS */}
             <div
               className="crt-power-icon"
               style={{ color: isOn ? "#88ffaa" : "#555" }}
             />
           </div>
-          {/* LED индикатор */}
           <div className={`crt-power-led ${isOn ? "on" : "off"}`} />
         </div>
       </div>

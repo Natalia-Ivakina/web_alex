@@ -183,4 +183,8 @@
     width: 200px;
     height: 115px;
   }
+
+  .play-button div {
+    display: flex;
+  }
 }

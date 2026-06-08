@@ -25,12 +25,12 @@ export default function Scanlines({
   opacity      = 0.3,
   lineHeight   = 5,
   darkLineSize = 2,
-  softness     = 1,   // 0 = резкие края, 1 = максимально мягкие
+  softness     = 1,
   color        = "rgba(0, 0, 0, 0.35)",
   style        = {},
   className    = "",
 }) {
-  const fade = (darkLineSize / 2) * softness;   // px размытия с каждой стороны
+  const fade = (darkLineSize / 2) * softness;
 
   const bg = `repeating-linear-gradient(
     to bottom,
