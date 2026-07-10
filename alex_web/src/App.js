@@ -20,7 +20,14 @@ import ScreenGlow from "./effects/ScreenGlow";
 import CRTBarrelFake from "./effects/CRTBarrel";
 import CRTPowerWrapper from "./effects/CRTPowerWrapper";
 
+import useCanonical from './hooks/useCanonical';
+
 const queryClient = new QueryClient();
+
+function CanonicalUpdater() {
+  useCanonical();
+  return null;
+}
 
 function App() {
   return (
